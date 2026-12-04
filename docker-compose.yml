@@ -13,7 +13,8 @@ services:
       - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
-      - REDIS_URL=redis://redis:6379
+      # fork: several services read REDIS_URL directly, so embed auth when REDIS_PASSWORD is set
+      - REDIS_URL=redis://${REDIS_PASSWORD:+:${REDIS_PASSWORD}@}redis:6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}  # Optional - set for production
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}  # For Gemini-powered agents
